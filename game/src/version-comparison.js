@@ -12,7 +12,7 @@ const VersionComparison = (() => {
         const seat = leg === 0 ? 0 : 1;
         const xWon = ex.winnerSeat === seat, yWon = ey.winnerSeat === seat;
         const xProfit = xWon ? ex.profit : 0, yProfit = yWon ? ey.profit : 0;
-        if (xWon !== yWon || xProfit !== yProfit || ex.bids[seat] !== ey.bids[seat]) {
+        if (xWon !== yWon || xProfit !== yProfit) {
           changed.push({
             opponent: opponentName, seed: logX.seed, leg: leg + 1, order: i + 1,
             size: ex.size, ceiling: ex.ceiling,

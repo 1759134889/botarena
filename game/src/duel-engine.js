@@ -32,7 +32,7 @@ const DuelEngine = (() => {
       const size = [1, 1, 2, 2, 2, 3, 3, 3, 4, 5][Math.floor(rng() * 10)];
       // Ceiling 8..28, usually above cost so the order is contestable; ~1 in 8 orders is
       // priced under cost on purpose, so "no valid bid" really happens and must be handled.
-      const generous = rng() < 0.12 ? -Math.floor(rng() * 9) : 1 + Math.floor(rng() * 10);
+      const generous = rng() < 0.12 ? -Math.floor(rng() * 9) : 1 + Math.floor(rng() * 14);
       const ceiling = Math.max(8, Math.min(28, COST_PER_UNIT * size + generous));
       orders.push({ index: i, size, ceiling, cost: COST_PER_UNIT * size });
     }
